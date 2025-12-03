@@ -1,0 +1,152 @@
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+.root {
+    font-size: 62.5%;
+}
+
+body {
+    background-color: rgb(46, 44, 54);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+   
+}
+
+.container {
+    display: grid;
+    grid-template-rows: 100px auto auto 100px;
+    grid-template-columns: 1fr 2fr;
+    gap: 5px;
+    border: 1px solid black;
+    width: 100vw;
+    height: 100vh;
+    padding: 5px;
+    min-width: 0;
+     gap: 15px;
+    padding: 10px;
+}
+
+.header {
+    grid-area: 1/1/2/-1;
+    background-color: rgb(18, 18, 75);
+    height: 100px;
+    border: 3px solid rgba(255, 255, 255, 0.808);
+    border-radius: 10px;
+    box-shadow: 2px 2px 2px 1px grey;
+}
+
+.main {
+    grid-area: 2/1/3/2;
+    min-height: 0;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    width: 600px;
+    height: 600px;
+    border-radius: 10px;
+}
+
+.section {
+    border: 1px solid black;
+    grid-area: 2/2/3/-1;
+    background-color: rgb(47, 27, 66);
+    height: 600px;
+    border-radius: 10px;
+    border: 3px solid rgba(255, 255, 255, 0.808);
+    box-shadow: 2px 2px 2px 1px grey;
+}
+
+.footer {
+    border: 1px solid black;
+    background-color: rgb(46, 46, 143);
+     border: 3px solid rgba(255, 255, 255, 0.808);
+    grid-area: 3/1/5/-1;
+    height: 100px;
+    border-radius: 10px;
+    box-shadow: 2px 2px 2px 1px grey;
+    border: 3px solid rgba(255, 255, 255, 0.808);
+}
+
+
+.cards {
+    width: 600px;
+    height: 600px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    border-radius: 10px;
+    gap: 20px;
+    box-sizing: border-box;
+    border-right: 3px solid  rgba(255, 255, 255, 0.808);
+    border-left: 3px solid rgba(255, 255, 255, 0.808);
+
+
+}
+
+.track {
+    display: flex;
+    gap: 5px;
+    width: max-content;
+
+    animation: jump 30s linear infinite;
+}
+
+@keyframes jump {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+
+.cards::before,
+.cards::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 80px;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.cards::before {
+    left: 0;
+}
+
+.cards::after {
+    right: 0;
+}
+
+.card {
+    background-image: linear-gradient(rgb(62, 5, 116), rgb(18, 18, 75), rgb(24, 24, 143), rgb(96, 31, 156));
+    border: 3px solid  rgba(255, 255, 255, 0.808);
+    width: 450px;
+    height: 600px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    gap: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 5rem;
+    color: white;
+    margin: 0;
+    padding: 5px;
+}
